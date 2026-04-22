@@ -1,0 +1,18 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      Log a Workout
+    </div>
+    <div class="card-body">
+      <div class="alert alert-info" role="alert">
+        <strong>Tip:</strong> Fill in your <a href="{% url 'profile' %}">fitness profile</a> (weight, height, age, gender) to enable automatic calorie calculation. If you don't have a complete profile, you'll need to enter calories manually.
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Log Workout</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
